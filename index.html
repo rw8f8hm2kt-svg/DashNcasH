@@ -243,6 +243,37 @@ nav button.on{background:var(--glass2)!important;box-shadow:var(--spec),0 2px 10
 .cal .okd .g,.cal .gold .g{color:inherit}
 .lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:10px 0 4px;font-size:12px;color:var(--m)}.lgd i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-left:5px;vertical-align:-2px}
 .lgd .l1{background:#e5484d}.lgd .l2{background:linear-gradient(135deg,#e5484d 50%,#fff 50%);border:1px solid #e5484d}.lgd .l3{background:#22c55e}.lgd .l4{background:linear-gradient(135deg,#ffe27a,#f5a524)}
+
+/* ===== state colors: present, not aggressive ===== */
+.card.sc.cw{background:linear-gradient(180deg,#22c55e4d,#22c55e1c 55%,var(--glass))!important;border-color:#22c55ecc!important;box-shadow:var(--spec),0 16px 46px #22c55e55,inset 0 0 46px #22c55e26!important}
+.card.sc.cq{background:linear-gradient(180deg,#f59e0b4d,#f59e0b1c 55%,var(--glass))!important;border-color:#f59e0bdd!important;box-shadow:var(--spec),0 16px 46px #f59e0b55,inset 0 0 46px #f59e0b26!important}
+.card.sc.ch{background:linear-gradient(180deg,#ef44444a,#ef44441a 55%,var(--glass))!important;border-color:#ef4444cc!important;box-shadow:var(--spec),0 16px 46px #ef444452,inset 0 0 46px #ef444424!important}
+body:has(.card.sc.cw){background-image:radial-gradient(760px 560px at 50% 16%,#22c55e5c,transparent),radial-gradient(500px 420px at 105% 85%,#00d4ff30,transparent)!important}
+body:has(.card.sc.cq){background-image:radial-gradient(760px 560px at 50% 16%,#f59e0b5c,transparent),radial-gradient(500px 420px at -5% 85%,#ffd16633,transparent)!important}
+body:has(.card.sc.ch){background-image:radial-gradient(760px 560px at 50% 16%,#ef44444f,transparent),radial-gradient(500px 420px at 105% 85%,#ff8a8a2e,transparent)!important}
+.tl{padding:14px 26px;gap:18px}
+.tl i{width:44px;height:44px;opacity:.2;box-shadow:inset 0 -4px 8px #0006,inset 0 3px 5px #ffffff30}
+.tl.w i.g{box-shadow:inset 0 3px 6px #ffffff66,0 0 34px 10px #22c55e99,0 0 70px 18px #22c55e44}
+.tl.q i.o{box-shadow:inset 0 3px 6px #ffffff66,0 0 34px 10px #f59e0b99,0 0 70px 18px #f59e0b44}
+.tl.h i.r{box-shadow:inset 0 3px 6px #ffffff66,0 0 34px 10px #ef444499,0 0 70px 18px #ef444444}
+.cw .stl,.cq .stl,.ch .stl{font-size:22px;font-weight:800}
+.cw .stl{text-shadow:0 0 18px #22c55e66}.cq .stl{text-shadow:0 0 18px #f59e0b66}.ch .stl{text-shadow:0 0 18px #ef444466}
+.card.sc .tgb.amber{background:linear-gradient(180deg,#fbbf24,#f59e0b);box-shadow:0 8px 22px #f59e0b77,inset 0 1px 0 #ffffff66}
+.card.sc .tgb.blue{background:linear-gradient(180deg,#34d399,#16a34a);box-shadow:0 8px 22px #16a34a77,inset 0 1px 0 #ffffff66}
+.card.sc .wbox{background:var(--glass2)!important;border:1px solid var(--gbd)}
+
+/* ===== contrast fix: no colored text on same-colored bg ===== */
+.card.sc .huge,.card.sc .waitc,.cw .huge,.cq .huge,.ch .huge,.cq .waitc,.card.sc #tt{color:var(--t)!important;text-shadow:none!important}
+.card.sc .stl{display:block;width:fit-content;margin:6px auto 6px;padding:6px 18px;border-radius:99px;font-size:18px!important;font-weight:800;text-shadow:none!important;box-shadow:0 4px 14px #0003,inset 0 1px 0 #ffffff55}
+.card.sc.cw .stl{background:#15803d;color:#fff}
+.card.sc.cq .stl{background:#f59e0b;color:#1c1300}
+.card.sc.ch .stl{background:#dc2626;color:#fff}
+.card.sc .stl2{color:var(--t)!important;opacity:.82;font-weight:500}
+.card.sc .wbox .lbl,.card.sc .lbl,.card.sc .meta,.card.sc .wbox span{color:var(--t)!important;opacity:.72}
+.card.sc .wbox b,.card.sc .wbox .num{color:var(--t)!important}
+.card.sc .stopb{background:var(--glass)!important;color:#b91c1c!important;border:1.5px solid #dc2626!important;font-weight:800}
+@media(prefers-color-scheme:dark){.card.sc .stopb{color:#ff8f8f!important}.card.sc.cw .stl{background:#16a34a}}
+.card.sc .fixb{color:var(--t)!important;opacity:.85}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"></head><body><div id="v"></div><div id="m"></div>
 <nav id="nv"></nav>
 <script>
@@ -278,7 +309,7 @@ function metrics(a){const h=a.work/36e5,th=a.tot/36e5;const c=(l,v,x='',e='')=>`
 function home(){const s=act(),k=today(),S=D.settings,G=goals(k);const mo=agg(inRange(HM+'-01',HM+'-31'));
 let h=homeHdr();
 if(s){const t=times(s),lg=s.segs[s.segs.length-1],cu=lg.s,wk=WK.includes(cu),fz=cu=='h',cn=wk?'w':fz?'h':'q';
-h+=`<div class="card sc ${fz?'ch':wk?'cw':'cq'}">${tl(cn)}<button class="btn tgb ${wk?'amber':'blue'}" onclick=toggle()>${wk?'מסרתי · ממתין למשלוח':'אישרתי משלוח חדש'}</button><div class=sub style="margin:10px 0 0">התחלה ${hm(s.start)} · ${esc(appOf(s))}${s.mode=='car'&&s.k0!=null?' · ק״מ התחלתי '+fk(s.k0):''}</div><div class=lbl>משמרת כוללת</div><div class="big huge" id=tt>${ft(t.total)}</div><div class=row><div class=wbox><div class=lbl>זמן פעיל</div><b id=tw>${ft(t.work)}</b></div><div class=wbox><div class=lbl>המתנה</div><b id=tq>${ft(t.wait)}</b></div></div>${fz?'<button class="btn stopb" disabled>השעון עצור</button>':'<button class="btn stopb" onclick=goHome()>עצירת השעון · בדרך הביתה</button>'}<button class="btn2 fixb" onclick=fixModal()>שכחתי לעדכן</button><div class=sl data-a=finish><div class=h>›</div><span>החלק לסיום משמרת</span></div></div>${liveTip(s,cn)}`}
+h+=`<div class="card sc ${fz?'ch':wk?'cw':'cq'}">${tl(cn)}<button class="btn tgb ${wk?'amber':'blue'}" onclick=toggle()>${wk?'מסרתי · ממתין למשלוח':'אישרתי משלוח חדש'}</button><div class=sub style="margin:10px 0 0">התחלה ${hm(s.start)} · ${esc(appOf(s))}${s.mode=='car'&&s.k0!=null?' · ק״מ התחלתי '+fk(s.k0):''}</div><div class=lbl>משמרת כוללת</div><div class="big huge" id=tt>${ft(t.total)}</div><div class=row><div class=wbox><div class=lbl>זמן פעיל</div><b id=tw>${ft(t.work)}</b></div><div class=wbox><div class=lbl>המתנה</div><b id=tq>${ft(t.wait)}</b></div></div>${fz?'<button class="btn stopb" disabled>השעון נעצר</button>':'<button class="btn stopb" onclick=goHome()>עצירת השעון · בדרך הביתה</button>'}<button class="btn2 fixb" onclick=fixModal()>שכחתי לעדכן</button><div class=sl data-a=finish><div class=h>›</div><span>החלק לסיום משמרת</span></div></div>${liveTip(s,cn)}`}
 h+=homeMsg(s?'':`<div class=sl data-a=start><div class=h>›</div><span>החלק להתחלת משמרת</span></div><div class=hint style="margin:8px 0 0">המשמרת מתחילה באישור המשלוח הראשון ונגמרת במסירה האחרונה</div>`)+homeTips();
 const pend=D.shifts.filter(x=>x.end&&!done(x));pend.forEach(x=>h+=`<div class=card onclick="openShift('${x.id}')"><span class=pill>ממתינה להשלמה</span> <b>${fdate(dk(x.start))} · ${hm(x.start)}–${hm(x.end)}</b><div class=sub>הקש להשלמת נתונים ›</div></div>`);
 return h+goalsCard()+`<details class=mdet><summary>סיכום החודש</summary>${compCard()}<div class=row><div class=card><div class=lbl>רווח (ברוטו)</div><div class="num g">${ils(mo.net)}</div></div><div class=card><div class=lbl>דלק (משוער)</div><div class="num rd">${mo.km?ils(mo.fuel):'N/A'}</div></div></div><div class=row><div class=card><div class=lbl>אחרי דלק</div><div class=num>${mo.km?ils(mo.prof):'N/A'}</div></div><div class=card><div class=lbl>עבודה נטו</div><div class=num>${fm(mo.work)}</div></div></div><div class=card><div class=lbl>משלוחים</div><div class=num>${mo.del}</div></div></details>`}
@@ -301,7 +332,7 @@ function dayTap(k,el){closePP();if((D.off||[]).includes(k)||(D.half||[]).include
 el.classList.add('pk');const r=el.getBoundingClientRect(),o=document.createElement('div');o.className='ppo';o.onclick=closePP;const b=document.createElement('div');b.className='ppb';b.innerHTML=`<button onclick="setDay('${k}',.5)"><b>½</b>חצי יום</button><button onclick="setDay('${k}',0)"><b>🚫</b>חופש</button><i></i>`;document.body.appendChild(o);document.body.appendChild(b);
 const w=b.offsetWidth,h=b.offsetHeight;let x=r.left+r.width/2-w/2;x=Math.max(8,Math.min(innerWidth-w-8,x));const up=r.top>h+90;b.style.left=x+'px';b.style.top=(up?r.top-h-12:r.bottom+12)+'px';b.classList.add(up?'up':'dn');b.querySelector('i').style.left=Math.max(14,Math.min(w-28,r.left+r.width/2-x-7))+'px';vib()}
 function setDay(k,v){closePP();D.off=(D.off||[]).filter(x=>x!=k);D.half=(D.half||[]).filter(x=>x!=k);if(v==0)D.off.push(k);else if(v==.5)D.half.push(k);save();vib();X();render()}
-const tl=s=>`<div class="tl ${s}"><i class=r></i><i class=o></i><i class=g></i></div><div class=stl>${s=='w'?'פעיל · במשלוח':s=='q'?'ממתין למשלוח חדש':'השעון עצור'}</div><div class=stl2>${s=='w'?'מאישור המשלוח ועד המסירה. כולל נסיעה, פקקים, חניה והמתנה במסעדה':s=='q'?'מרגע המסירה ועד שאישרת משלוח חדש':'המשמרת הסתיימה, בדרך הביתה'}</div>`;
+const tl=s=>`<div class="tl ${s}"><i class=r></i><i class=o></i><i class=g></i></div><div class=stl>${s=='w'?'פעיל · במשלוח':s=='q'?'ממתין למשלוח חדש':'השעון נעצר'}</div><div class=stl2>${s=='w'?'מאישור המשלוח ועד המסירה. כולל נסיעה, פקקים, חניה והמתנה במסעדה':s=='q'?'מרגע המסירה ועד שאישרת משלוח חדש':'המשמרת הסתיימה, בדרך הביתה'}</div>`;
 const MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];let HM=today().slice(0,7);
 function hmv(n){const [y,m]=HM.split('-').map(Number),d=new Date(y,m-1+n,1);HM=d.getFullYear()+'-'+p2(d.getMonth()+1);render()}
 function gm(l,goal,inc,x='',big=''){const r=Math.max(0,goal-inc),pc=goal>0?Math.round(inc/goal*100):100;return `<div style="margin-bottom:16px;text-align:center"><div class=lbl>${l}</div><div class="gbig ${big}">${ils(goal)}</div><div class=bar><i style="width:${Math.min(100,pc)}%"></i></div><div class=prog>${r<=0?'<b class=g>✅ הושג</b>':`הושלם <b>${ils(inc)}</b> · נותר <b>${ils(r)}</b>`} · <b class=g>${pc}%</b></div>${x}</div>`}
